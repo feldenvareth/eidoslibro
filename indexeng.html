@@ -100,6 +100,57 @@
   </script>
 
   <link rel="stylesheet" href="assets/css/eidos-reader.css?v=2">
+<style id="mentions-compact-filters">
+#mentions .mentions-filters {
+  width: 100%;
+  min-width: 0;
+}
+
+#mentions .group-type-sub {
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 5px;
+  width: 100%;
+  min-width: 0;
+}
+
+#mentions .group-type-sub .mentions-filter {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 7px 6px;
+  font-size: 9px;
+  line-height: 1.2;
+  letter-spacing: 0.55px;
+  white-space: nowrap;
+}
+
+#mentions .mentions-counter {
+  position: static;
+  left: auto;
+  top: auto;
+  transform: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: stretch;
+  flex: 1 0 auto;
+  min-height: 1.25em;
+  margin: 12px 0;
+  line-height: 1.2;
+}
+
+@media (max-width: 600px) {
+  #mentions .mentions-filter-card {
+    grid-column: 1 / -1;
+  }
+
+  #mentions .group-type-sub .mentions-filter {
+    padding: 7px 5px;
+    font-size: 8px;
+    letter-spacing: 0.3px;
+  }
+}
+</style>
 </head>
 <body>
 
@@ -2885,10 +2936,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
 <section id="mentions">
   <div class="container">
-    <span class="section-tag reveal">Menciones</span>
-    <h2 class="section-title reveal">Reseñas y <em>medios</em></h2>
+    <span class="section-tag reveal">Mentions</span>
+    <h2 class="section-title reveal">Reviews and <em>media</em></h2>
     <p class="stories-intro reveal">
-      Algunas referencias, reseñas y apariciones de <em>EIDOS</em> y <em>EIDOS Relatos</em>.
+      References, reviews and media appearances for <em>EIDOS</em> and <em>EIDOS Tales</em>.
     </p>
 
     <div class="mentions-grid mentions-grid-featured reveal">
@@ -2913,17 +2964,25 @@ document.addEventListener("DOMContentLoaded", () => {
 
 <div class="mentions-filter-group group-type-sub">
   <button class="mentions-filter" data-type="res">Reviews</button>
+  <button class="mentions-filter" data-type="art">Articles</button>
   <button class="mentions-filter" data-type="est">Platforms</button>
   <button class="mentions-filter" data-type="otr">Other</button>
 </div>
           </div>
 
           <p id="mentions-status" class="mentions-status">
-            Mostrando: <strong>Ambos libros</strong> · <strong>Todos</strong>
+            Showing: <strong>Both books</strong> · <strong>All</strong>
           </p>
         </div>
       </div>
 
+
+<!-- EL NUEVO DIGITAL MURCIA · ARTICLE -->
+<a class="mention-card featured" data-book="eidos" data-type="art" href="https://elnuevodigitalmurcia.es/art/9950/puede-sentir-una-inteligencia-artificial" target="_blank" rel="noopener noreferrer">
+  <span class="mention-kicker">Article · Eidos</span>
+  <h3 class="mention-title">Can an artificial intelligence feel?</h3>
+  <div class="mention-meta"><i class="fa-solid fa-newspaper" aria-hidden="true"></i><span>El Nuevo Digital Murcia</span></div>
+</a>
 
 <!-- NORA MONTALBA · RETO A DOS -->
 <a class="mention-card featured" data-book="eidos" data-type="res" href="https://retoados.com/resenas/libros/023_eidos/index.html" target="_blank" rel="noopener noreferrer">
@@ -3041,16 +3100,16 @@ document.addEventListener("DOMContentLoaded", () => {
   <div class="mention-meta"><i class="fa-brands fa-youtube"></i><span>YouTube</span></div>
 </a>
 
-<a class="mention-card featured" data-book="eidos" data-type="res" href="https://diarios.detour.es/literaturas/felden-vareth-preguntas-por-francisca-pageo" target="_blank">
-  <span class="mention-kicker">Artícle· Eidos</span>
+<a class="mention-card featured" data-book="eidos" data-type="art" href="https://diarios.detour.es/literaturas/felden-vareth-preguntas-por-francisca-pageo" target="_blank">
+  <span class="mention-kicker">Article · Eidos</span>
   <h3 class="mention-title">Detour</h3>
-  <div class="mention-meta"><i class="fa-solid fa-globe"></i><span>Entrevista</span></div>
+  <div class="mention-meta"><i class="fa-solid fa-globe"></i><span>Interview</span></div>
 </a>
 
-<a class="mention-card" data-book="relatos" data-type="res" href="https://www.ciencia-ficcion.com/novedad/aldia/2026/lib202605202229.php" target="_blank">
+<a class="mention-card" data-book="relatos" data-type="art" href="https://www.ciencia-ficcion.com/novedad/aldia/2026/lib202605202229.php" target="_blank">
   <span class="mention-kicker">Article · Tales</span>
   <h3 class="mention-title">Ciencia-Ficción</h3>
-  <div class="mention-meta"><i class="fa-solid fa-globe"></i><span>Medio</span></div>
+  <div class="mention-meta"><i class="fa-solid fa-globe"></i><span>Media</span></div>
 </a>
 
 
@@ -3074,10 +3133,10 @@ document.addEventListener("DOMContentLoaded", () => {
   <div class="mention-meta"><i class="fa-brands fa-amazon"></i><span>Opiniones</span></div>
 </a>
 
-<a class="mention-card" data-book="relatos" data-type="res" href="https://diarios.detour.es/literaturas/felden-vareth-una-forma-de-consciencia-por-francisca-pageo" target="_blank">
-  <span class="mention-kicker">Artícle · Tales</span>
+<a class="mention-card" data-book="relatos" data-type="art" href="https://diarios.detour.es/literaturas/felden-vareth-una-forma-de-consciencia-por-francisca-pageo" target="_blank">
+  <span class="mention-kicker">Article · Tales</span>
   <h3 class="mention-title">Detour</h3>
-  <div class="mention-meta"><i class="fa-solid fa-globe"></i><span>Entrevista</span></div>
+  <div class="mention-meta"><i class="fa-solid fa-globe"></i><span>Interview</span></div>
 </a>
 
 <a class="mention-card" data-book="eidos" data-type="est" href="https://www.wattpad.com/story/401387972-eidos-primeros-capitulos" target="_blank">
@@ -3098,10 +3157,10 @@ document.addEventListener("DOMContentLoaded", () => {
   <div class="mention-meta"><i class="fa-brands fa-instagram"></i><span>Instagram</span></div>
 </a>
 
-<a class="mention-card" data-book="eidos" data-type="res" href="https://www.ciencia-ficcion.com/novedad/aldia/2026/lib202603052224.php" target="_blank">
-  <span class="mention-kicker">Artícle · Eidos</span>
+<a class="mention-card" data-book="eidos" data-type="art" href="https://www.ciencia-ficcion.com/novedad/aldia/2026/lib202603052224.php" target="_blank">
+  <span class="mention-kicker">Article · Eidos</span>
   <h3 class="mention-title">Ciencia-Ficción</h3>
-  <div class="mention-meta"><i class="fa-solid fa-globe"></i><span>Medio</span></div>
+  <div class="mention-meta"><i class="fa-solid fa-globe"></i><span>Media</span></div>
 </a>
 
 <a class="mention-card featured" data-book="relatos" data-type="res" href="https://www.instagram.com/p/DT0wXNDDU89" target="_blank">
@@ -3154,20 +3213,21 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const labels = {
     book: {
-      all: 'Ambos libros',
+      all: 'Both books',
       eidos: 'Eidos',
-      relatos: 'Eidos Relatos'
+      relatos: 'Eidos Tales'
     },
     type: {
-      all: 'Todos',
-      res: 'Reseñas y artículos',
-      est: 'Estanterías',
-      otr: 'Otros'
+      all: 'All',
+      res: 'Reviews',
+      art: 'Articles',
+      est: 'Platforms',
+      otr: 'Other'
     }
   };
 
   function updateStatus() {
-    status.innerHTML = `Mostrando: <strong>${labels.book[activeBook]}</strong> · <strong>${labels.type[activeType]}</strong>`;
+    status.innerHTML = `Showing: <strong>${labels.book[activeBook]}</strong> · <strong>${labels.type[activeType]}</strong>`;
   }
 
   function applyFilters() {

@@ -103,6 +103,57 @@
   
   
   <link rel="stylesheet" href="assets/css/eidos-reader.css?v=2">
+<style id="mentions-compact-filters">
+#mentions .mentions-filters {
+  width: 100%;
+  min-width: 0;
+}
+
+#mentions .group-type-sub {
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 5px;
+  width: 100%;
+  min-width: 0;
+}
+
+#mentions .group-type-sub .mentions-filter {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 7px 6px;
+  font-size: 9px;
+  line-height: 1.2;
+  letter-spacing: 0.55px;
+  white-space: nowrap;
+}
+
+#mentions .mentions-counter {
+  position: static;
+  left: auto;
+  top: auto;
+  transform: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: stretch;
+  flex: 1 0 auto;
+  min-height: 1.25em;
+  margin: 12px 0;
+  line-height: 1.2;
+}
+
+@media (max-width: 600px) {
+  #mentions .mentions-filter-card {
+    grid-column: 1 / -1;
+  }
+
+  #mentions .group-type-sub .mentions-filter {
+    padding: 7px 5px;
+    font-size: 8px;
+    letter-spacing: 0.3px;
+  }
+}
+</style>
 </head>
 <body>
 
@@ -3114,7 +3165,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         <div class="mentions-filter-inner">
         
-    <div id="mentions-counter" class="mentions-counter">0</div>      
+          
         
           <div class="mentions-filters">
           
@@ -3133,10 +3184,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
 <div class="mentions-filter-group group-type-sub">
   <button class="mentions-filter" data-type="res">Reseñas</button>
+  <button class="mentions-filter" data-type="art">Artículos</button>
   <button class="mentions-filter" data-type="est">Estanterías</button>
   <button class="mentions-filter" data-type="otr">Otros</button>
 </div>
           </div>
+
+          <div id="mentions-counter" class="mentions-counter">0</div>
 
           <p id="mentions-status" class="mentions-status">
             Mostrando: <strong>Ambos libros</strong> · <strong>Todos</strong>
@@ -3144,6 +3198,13 @@ document.addEventListener("DOMContentLoaded", () => {
         </div>
       </div>
 
+
+<!-- EL NUEVO DIGITAL MURCIA · ARTICLE -->
+<a class="mention-card featured" data-book="eidos" data-type="art" href="https://elnuevodigitalmurcia.es/art/9950/puede-sentir-una-inteligencia-artificial" target="_blank" rel="noopener noreferrer">
+  <span class="mention-kicker">Artículo · Eidos</span>
+  <h3 class="mention-title">¿Puede sentir una inteligencia artificial?</h3>
+  <div class="mention-meta"><i class="fa-solid fa-newspaper" aria-hidden="true"></i><span>El Nuevo Digital Murcia</span></div>
+</a>
 
 <!-- NORA MONTALBA · RETO A DOS -->
 <a class="mention-card featured" data-book="eidos" data-type="res" href="https://retoados.com/resenas/libros/023_eidos/index.html" target="_blank" rel="noopener noreferrer">
@@ -3271,14 +3332,14 @@ document.addEventListener("DOMContentLoaded", () => {
   <div class="mention-meta"><i class="fa-brands fa-youtube"></i><span>YouTube</span></div>
 </a>
 
-<a class="mention-card featured" data-book="eidos" data-type="res" href="https://diarios.detour.es/literaturas/felden-vareth-preguntas-por-francisca-pageo" target="_blank">
+<a class="mention-card featured" data-book="eidos" data-type="art" href="https://diarios.detour.es/literaturas/felden-vareth-preguntas-por-francisca-pageo" target="_blank">
   <span class="mention-kicker">Artículo · Eidos</span>
   <h3 class="mention-title">Detour</h3>
   <div class="mention-meta"><i class="fa-solid fa-globe"></i><span>Entrevista</span></div>
 </a>
 
 
-<a class="mention-card" data-book="relatos" data-type="res" href="https://www.ciencia-ficcion.com/novedad/aldia/2026/lib202605202229.php" target="_blank">
+<a class="mention-card" data-book="relatos" data-type="art" href="https://www.ciencia-ficcion.com/novedad/aldia/2026/lib202605202229.php" target="_blank">
   <span class="mention-kicker">Artículo · Relatos</span>
   <h3 class="mention-title">Ciencia-Ficción</h3>
   <div class="mention-meta"><i class="fa-solid fa-globe"></i><span>Medio</span></div>
@@ -3304,7 +3365,7 @@ document.addEventListener("DOMContentLoaded", () => {
   <div class="mention-meta"><i class="fa-brands fa-amazon"></i><span>Opiniones</span></div>
 </a>
 
-<a class="mention-card" data-book="relatos" data-type="res" href="https://diarios.detour.es/literaturas/felden-vareth-una-forma-de-consciencia-por-francisca-pageo" target="_blank">
+<a class="mention-card" data-book="relatos" data-type="art" href="https://diarios.detour.es/literaturas/felden-vareth-una-forma-de-consciencia-por-francisca-pageo" target="_blank">
   <span class="mention-kicker">Artículo · Relatos</span>
   <h3 class="mention-title">Detour</h3>
   <div class="mention-meta"><i class="fa-solid fa-globe"></i><span>Entrevista</span></div>
@@ -3328,7 +3389,7 @@ document.addEventListener("DOMContentLoaded", () => {
   <div class="mention-meta"><i class="fa-brands fa-instagram"></i><span>Instagram</span></div>
 </a>
 
-<a class="mention-card" data-book="eidos" data-type="res" href="https://www.ciencia-ficcion.com/novedad/aldia/2026/lib202603052224.php" target="_blank">
+<a class="mention-card" data-book="eidos" data-type="art" href="https://www.ciencia-ficcion.com/novedad/aldia/2026/lib202603052224.php" target="_blank">
   <span class="mention-kicker">Artículo · Eidos</span>
   <h3 class="mention-title">Ciencia-Ficción</h3>
   <div class="mention-meta"><i class="fa-solid fa-globe"></i><span>Medio</span></div>
@@ -3391,7 +3452,8 @@ document.addEventListener("DOMContentLoaded", () => {
     },
     type: {
       all: 'Todos',
-      res: 'Reseñas y artículos',
+      res: 'Reseñas',
+      art: 'Artículos',
       est: 'Estanterías',
       otr: 'Otros'
     }
