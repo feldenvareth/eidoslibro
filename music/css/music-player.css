@@ -1431,3 +1431,61 @@
       opacity: 1;
       filter: drop-shadow(0 0 5px rgba(229,194,74,.22));
     }
+
+
+    /* En móviles, dejamos libre la zona del aviso nativo de pantalla completa.
+       Se mantiene el margen durante la sesión, sin depender de un temporizador. */
+    @media (hover: none) and (pointer: coarse) {
+      html:fullscreen {
+        --fullscreen-controls-bottom: max(128px, calc(22vh + env(safe-area-inset-bottom)));
+      }
+
+      html:fullscreen #controls {
+        bottom: var(--fullscreen-controls-bottom);
+      }
+
+      html:fullscreen #selectorPanel,
+      html:fullscreen #sharePanel {
+        bottom: calc(var(--fullscreen-controls-bottom) + 112px);
+        max-height: min(58vh, calc(100% - var(--fullscreen-controls-bottom) - 128px - env(safe-area-inset-top)));
+      }
+
+      html:fullscreen #selectorPanel {
+        display: flex;
+        flex-direction: column;
+      }
+
+      html:fullscreen #selectorPanel .selector-head,
+      html:fullscreen #languageFilter {
+        flex-shrink: 0;
+      }
+
+      html:fullscreen #trackList {
+        min-height: 0;
+      }
+
+      html:fullscreen #sharePanel {
+        overflow-y: auto;
+      }
+    }
+
+    /* En horizontal, conservamos espacio para desplazarse por las canciones. */
+    @media (hover: none) and (pointer: coarse) and (max-height: 480px) {
+      html:fullscreen {
+        --fullscreen-controls-bottom: max(96px, calc(22vh + env(safe-area-inset-bottom)));
+      }
+
+      html:fullscreen #selectorPanel,
+      html:fullscreen #sharePanel {
+        z-index: 101;
+      }
+
+      html:fullscreen #selectorPanel .selector-head,
+      html:fullscreen #sharePanel .share-head {
+        padding: 5px 12px 4px;
+      }
+
+      html:fullscreen #languageFilter {
+        padding: 4px 8px 3px;
+      }
+    }
